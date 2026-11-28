@@ -1322,7 +1322,7 @@ builder.AddTagToken(
         .WithGroup(STR_TagGroups.Render)
         //.WithColor(DecimalToRgb(9000))
         .InsertSearchTags([STR_SearchTags.NotExamined])
-        .AsAliasOf("Copy")
+        .AsAliasOf("Render_Copy")
 )
 builder.AddTagToken(
     new TagTokenEntry("CopyTexture::LightMap")

@@ -638,9 +638,15 @@ builder.AddTagToken(
 Fills buffers with UI vertices to prepare for rendering.
 gui count label indicates the amount of \`\`LayerCollectors\`\` visible in the frame.
 
+Fills GPU vertex buffers with UI element geometry (quads, borders, gradients).
+
+Generates the vertex data that the GPU renders for all visible UI elements.
+
+**Performance notes:** O(visible UI elements). Complex elements (rounded corners, gradients) generate more vertices.
+
 ### Advice
-If the cost is high, reduce the amount, density, and space taken by UI elements.
-If there are too many Process GuiEffect labels, consider reducing the use of \`\`UIGradient\`\` and \`\`UICorner\`\` on text labels.`
+- If the cost is high, reduce the amount, density, and space taken by UI elements.
+- If there are too many Process GuiEffect labels, consider reducing the use of \`\`UIGradient\`\` and \`\`UICorner\`\` on text labels.`
         )
         .AddLabel(TagDataBuilder.makeLabelName("guiCount"))
 )
@@ -1585,8 +1591,10 @@ builder.AddTagToken(
 Rebuilds the internal Z-order list of UI elements (not to be confused with \`\`GuiObject.ZIndex\`\`)
 in a \`\`LayerCollector\`\` on first render or when a new element is added, removed, or had its \`\`GuiObject.ZIndex\`\` changed.
 
+**Rebuild Z-order list** sorts the Z-order of UI elements (an internal term, distinct from \`GuiObject.ZIndex\`) to prevent tearing.
+
 ### Advice
-Reduce the number of UI elements in \`\`LayerCollectors\`\` before first render and avoid frequently changing the parent and
+- Reduce the number of UI elements in \`\`LayerCollectors\`\` before first render and avoid frequently changing the parent and
 \`\`GuiObject.ZIndex\`\` of UI elements inside them. The more elements a \`\`LayerCollector\`\` has, the worse it performs.
 `
         )

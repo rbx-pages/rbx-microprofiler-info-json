@@ -1536,8 +1536,19 @@ such as those used provided to \`\`GuiObject:TweenSize()\`\` or \`\`GuiObject:Tw
 
 In the **server**, \`\`TweenService\`\` runs in \`\`RunService.Heartbeat\`\` instead of \`\`RunService.PreRender\`\`.
 
+Steps all active tweens forward by the frame's delta time.
+
+Advances TweenService:Create() tweens, evaluating their easing functions and firing their completion/cancellation callbacks.
+Also steps legacy objects tweened via TweenSize/TweenPosition.
+
+**Performance notes:** O(active tweens). Usually fast. Hundreds of simultaneous tweens can add up.
+
 ### Advice
-Reduce the number of objects being tweened using \`\`TweenService\`\` and ensure callbacks do as little work as possible.
+- Reduce the number of objects being tweened using \`\`TweenService\`\` and ensure callbacks do as little work as possible.
+- Cancel tweens that are no longer visible
+- Use fewer simultaneous tweens
+- Prefer TweenService over manual lerping in Heartbeat
+- Ensure tween completion callbacks do little work
 `
         )
 )

@@ -13,6 +13,11 @@ const builder = builderHelper.currentBuilder
 
 builder.AddTagGroup(
     new TagGroupEntry(STR_TagGroups.App)
+        .SetDescription(
+`
+Application lifecycle and thread marshalling.
+`
+        )
 )
 
 export default {}

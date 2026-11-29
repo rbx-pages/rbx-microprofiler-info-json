@@ -1077,8 +1077,23 @@ builder.AddTagToken(
 `
 Luau's garbage collection cycle.
 
+Runs one step of the Luau garbage collector — reclaims unused memory.
+
+Performs incremental garbage collection on the Luau heap. The GC runs in steps to avoid long pauses,
+but each step still takes time proportional to the amount of memory being scanned/collected.
+
+**Performance notes:** GC cost is driven by:
+- Total Luau heap size (more objects = more to scan)
+- Allocation rate (more allocations = more frequent GC)
+- Object connectivity (deeply linked tables are expensive to trace)
+
 ### Advice
-Pool tables and other collectable objects or try to reduce creating temporary tables.
+- Pool tables and other collectable objects or try to reduce creating temporary tables.
+- Reduce table allocations in hot loops (reuse tables)
+- Set unused references to nil so they can be collected
+- Avoid creating closures in tight loops
+- Use buffer/string.buffer for binary data instead of tables of numbers
+- Profile memory with the Luau Heap Profiler
 `
         )
 )

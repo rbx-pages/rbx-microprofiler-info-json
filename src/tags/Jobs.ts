@@ -295,8 +295,73 @@ Manages instance lifecycle for streaming — creates/destroys instances as they 
 // Distributed Physics Ownership
 
 
-
 // Net PacketReceive
+
+
+builder.AddTagToken(
+    new TagTokenEntry("Net Peer Send")
+        .WithGroup(STR_TagGroups.Jobs)
+        .WithColor(DecimalToRgb(16723791))
+        .SetDescription(
+`
+Sends raw network packets to connected peers.
+`
+        )
+)
+
+builder.AddTagToken(
+    new TagTokenEntry("Net Peer Stats")
+        .WithGroup(STR_TagGroups.Jobs)
+        //.WithColor(DecimalToRgb(9000))
+        .InsertSearchTags([STR_SearchTags.NotExamined])
+        .SetDescription(
+`
+Collects network peer statistics (latency, bandwidth, packet loss).
+`
+        )
+)
+
+builder.AddTagToken(
+    new TagTokenEntry("Network Join Processor")
+        .WithGroup(STR_TagGroups.Jobs)
+        .WithColor(DecimalToRgb(2321294))
+        .SetDescription(
+`
+Processes player join requests — builds the initial world snapshot.
+`
+        )
+)
+
+// Network Quality Processor / Network Quality Responder
+builder.AddTagToken(
+    new TagTokenEntry("Network Quality Processor")
+        .WithGroup(STR_TagGroups.Jobs)
+        .WithColor(DecimalToRgb(5855659))
+        .SetDescription(
+`
+Periodic server-side per-connection maintenance jobs.
+Each runs over all client connections on a throttled interval (a few times per second).
+`
+        )
+)
+builder.AddTagToken(
+    new TagTokenEntry("Network Quality Responder")
+        .WithGroup(STR_TagGroups.Jobs)
+        .WithColor(DecimalToRgb(5205839))
+        .AsAliasOf("Network Quality Processor")
+)
+
+builder.AddTagToken(
+    new TagTokenEntry("Network Disconnect Clean Up")
+        .WithGroup(STR_TagGroups.Jobs)
+        .WithColor(DecimalToRgb(9315179))
+        .SetDescription(
+`
+Cleans up after a player disconnects.
+`
+        )
+)
+
 
 builder.AddTagToken(
     new TagTokenEntry("ServerToClientSender")

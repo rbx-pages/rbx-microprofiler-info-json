@@ -277,6 +277,40 @@ based on the character's position.**
 
 
 
+
+
+builder.AddTagToken(
+    new TagTokenEntry("InstanceObjectManager Job")
+        .WithGroup(STR_TagGroups.Jobs)
+        .WithColor(DecimalToRgb(32767))
+        .InsertSearchTags([STR_SearchTags.NotExamined])
+        .SetDescription(
+`
+Manages instance lifecycle for streaming — creates/destroys instances as they stream in/out.
+`
+        )
+)
+
+
+// Distributed Physics Ownership
+
+
+
+// Net PacketReceive
+
+builder.AddTagToken(
+    new TagTokenEntry("ServerToClientSender")
+        .WithGroup(STR_TagGroups.Jobs)
+        .WithColor(DecimalToRgb(3715294))
+        .SetDescription(
+`
+Sends real-time text translations from the server to a specific client (server-side job).
+`
+        )
+)
+
+
+
 builder.AddTagToken(
     new TagTokenEntry("MegaReplicatorTaskQueue")
         .WithGroup(STR_TagGroups.Jobs)
@@ -312,6 +346,33 @@ builder.AddTagToken(
         .WithGroup(STR_TagGroups.Jobs)
         .WithColor(DecimalToRgb(32767))
         .AsAliasOf("MegaReplicatorTaskQueue")
+)
+
+
+
+builder.AddTagToken(
+    new TagTokenEntry("Write Marshalled")
+        .WithGroup(STR_TagGroups.Jobs)
+        .WithColor(DecimalToRgb(9315107))
+        .SetDescription(
+`
+Thread-safe operations that are marshalled to the DataModel thread.
+Write requires write lock, Read requires read lock, None requires no lock.
+`
+        )
+)
+builder.AddTagToken(
+    new TagTokenEntry("Read Marshalled")
+        .WithGroup(STR_TagGroups.Jobs)
+        .WithColor(DecimalToRgb(8855416))
+        .InsertSearchTags([STR_SearchTags.NotExamined])
+        .AsAliasOf("Write Marshalled")
+)
+builder.AddTagToken(
+    new TagTokenEntry("None Marshalled")
+        .WithGroup(STR_TagGroups.Jobs)
+        .WithColor(DecimalToRgb(13382297))
+        .AsAliasOf("Write Marshalled")
 )
 
 

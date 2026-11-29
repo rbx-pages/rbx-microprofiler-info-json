@@ -168,6 +168,17 @@ The ISR handles fine-grained property replication. This scope prepares and sends
         )
 )
 
+const label_DataNetworkBuffer_report = makeLabelName("DataNetworkBuffer_report")
+builder.AddGenericTagEntries([
+        new TagLabel(label_DataNetworkBuffer_report)
+                .SetDescription(
+`
+- Buffer Requested : {n} bytes - Data already in buffers : {n} bytes
+- Insufficient buffer to serialize data
+`
+                )
+])
+
 builder.AddTagToken(
     new TagTokenEntry("Update and allocate bandwidth")
         .WithGroup(STR_TagGroups.Network)
@@ -179,6 +190,7 @@ Allocates available network bandwidth to replicators based on priority.
 Distributes the frame's bandwidth budget across all pending replication items, prioritizing important data.
 `
         )
+        .AddLabel(label_DataNetworkBuffer_report)
 )
 
 
@@ -288,10 +300,13 @@ Serializes replication data into the wire format before the actual network send.
 )
 
 
+
 builder.AddTagToken(
-    new TagTokenEntry("Data Senders")
+    new TagTokenEntry("Network_Data_Senders")
+        .WithDisplayName("Data Senders")
         .WithGroup(STR_TagGroups.Network)
         .WithColor(DecimalToRgb(14381275))
+        .InsertSearchTags([STR_SearchTags.Examined])
         .SetDescription(
 `
 Sends individual replication items to a specific client.
@@ -299,13 +314,15 @@ Sends individual replication items to a specific client.
 Per-item, per-client send operation.
 `
         )
+        .AddLabel(label_DataNetworkBuffer_report)
 )
 builder.AddTagToken(
-    new TagTokenEntry("Send Item")
+    new TagTokenEntry("Network_Send_Item")
+        .WithDisplayName("Send Item")
         .WithGroup(STR_TagGroups.Network)
         //.WithColor(DecimalToRgb(9000))
         .InsertSearchTags([STR_SearchTags.NotExamined])
-        .AsAliasOf("Data Senders")
+        .AsAliasOf("Network_Data_Senders")
 )
 
 
@@ -904,6 +921,24 @@ builder.AddTagToken(
 - \`Physics Send\` / \`Physics Send Touches\` — sends physics state and touch events
 `
         )
+)
+
+
+const label_pendingSimOwnershipEvaluation = makeLabelName("pendingSimOwnershipEvaluation")
+builder.AddGenericTagEntries([
+        new TagLabel(label_pendingSimOwnershipEvaluation)
+                .SetDescription(
+`
+Objects pending simulation ownership evaluation: {n}
+`
+                )
+])
+
+builder.AddTagToken(
+    new TagTokenEntry("ISR::processPotentialSimulationOwnershipChanges")
+        .WithGroup(STR_TagGroups.Network)
+        .WithColor(DecimalToRgb(5406582))
+        .AddLabel(label_pendingSimOwnershipEvaluation)
 )
 
 builder.AddTagToken(

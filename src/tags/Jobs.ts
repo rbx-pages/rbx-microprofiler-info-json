@@ -375,6 +375,433 @@ Sends real-time text translations from the server to a specific client (server-s
 )
 
 
+builder.AddTagToken(
+    new TagTokenEntry("Jobs_Sound")
+        .WithDisplayName("Sound")
+        .WithGroup(STR_TagGroups.Jobs)
+        .WithColor(DecimalToRgb(16744192))
+        .SetDescription(
+`
+The runtime \`Sound\` job advances the audio mix each frame;
+\`Sound Job Studio\` is a Studio-only job that steps sound-asset loading into channels.
+`
+        )
+)
+builder.AddTagToken(
+    new TagTokenEntry("Sound_Job_Studio")
+        .WithDisplayName("Sound Job Studio")
+        .WithGroup(STR_TagGroups.Jobs)
+        //.WithColor(DecimalToRgb(9000))
+        .InsertSearchTags([STR_SearchTags.NotExamined])
+        .AsAliasOf("Jobs_Sound")
+)
+
+builder.AddTagToken(
+    new TagTokenEntry("NavigationJob")
+        .WithGroup(STR_TagGroups.Jobs)
+        .WithColor(DecimalToRgb(3715294))
+        .SetDescription(
+`
+Processes navigation mesh generation on a background thread.
+`
+        )
+)
+
+builder.AddTagToken(
+    new TagTokenEntry("PathUpdateJob")
+        .WithGroup(STR_TagGroups.Jobs)
+        .WithColor(DecimalToRgb(2330147))
+        .InsertSearchTags([STR_SearchTags.NotExamined])
+        .SetDescription(
+`
+Updates computed paths when the navmesh changes.
+`
+        )
+)
+
+builder.AddTagToken(
+    new TagTokenEntry("Terrain_GridJob")
+        .WithDisplayName("GridJob")
+        .WithGroup(STR_TagGroups.Jobs)
+        //.WithColor(DecimalToRgb(9000))
+        .InsertSearchTags([STR_SearchTags.NotExamined])
+        .SetDescription(
+`
+The terrain worker job — processes terrain read/write/LOD operations.
+`
+        )
+)
+
+builder.AddTagToken(
+    new TagTokenEntry("Jobs_Video")
+        .WithDisplayName("Video")
+        .WithGroup(STR_TagGroups.Jobs)
+        .WithColor(DecimalToRgb(7396243))
+        .InsertSearchTags([STR_SearchTags.NotExamined])
+        .SetDescription(
+`
+Video playback job — steps VideoFrame playback each frame (VideoService clients, playback managers, and thumbnail generation).
+`
+        )
+)
+
+builder.AddTagToken(
+    new TagTokenEntry("VideoCaptureTimer")
+        .WithGroup(STR_TagGroups.Jobs)
+        //.WithColor(DecimalToRgb(9000))
+        .InsertSearchTags([STR_SearchTags.NotExamined])
+        .SetDescription(
+`
+Monitors elapsed time during video capture and stops capture when duration limit is reached or render buffer timeout occurs.
+`
+        )
+)
+
+builder.AddTagToken(
+    new TagTokenEntry("VideoStreamMonitor")
+        .WithGroup(STR_TagGroups.Jobs)
+        //.WithColor(DecimalToRgb(9000))
+        .InsertSearchTags([STR_SearchTags.NotExamined])
+        .SetDescription(
+`
+Monitors active video streams and closes a stream when no new frames have arrived for longer
+than a timeout (derived from the stream's frame rate).
+`
+        )
+)
+
+builder.AddTagToken(
+    new TagTokenEntry("Format Muxer")
+        .WithGroup(STR_TagGroups.Jobs)
+        //.WithColor(DecimalToRgb(9000))
+        .InsertSearchTags([STR_SearchTags.NotExamined])
+        .SetDescription(
+`
+Muxes audio/video streams into a container format.
+`
+        )
+)
+
+builder.AddTagToken(
+    new TagTokenEntry("LocalPlaybackJob")
+        .WithGroup(STR_TagGroups.Jobs)
+        //.WithColor(DecimalToRgb(9000))
+        .InsertSearchTags([STR_SearchTags.NotExamined])
+        .SetDescription(
+`
+Handles local video playback.
+`
+        )
+)
+
+builder.AddTagToken(
+    new TagTokenEntry("DataStoreJob")
+        .WithGroup(STR_TagGroups.Jobs)
+        .WithColor(DecimalToRgb(32767))
+        .InsertSearchTags([STR_SearchTags.NotExamined])
+        .SetDescription(
+`
+Manages DataStore request execution including adding throttling budgets,
+executing throttled and retry requests, refetching cached keys, and refreshing locks.
+`
+        )
+)
+
+builder.AddTagToken(
+    new TagTokenEntry("MemoryStoreJob")
+        .WithGroup(STR_TagGroups.Jobs)
+        .WithColor(DecimalToRgb(5526612))
+        .InsertSearchTags([STR_SearchTags.NotExamined])
+        .SetDescription(
+`
+Processes MemoryStore requests.
+`
+        )
+)
+
+
+
+
+builder.AddTagToken(
+    new TagTokenEntry("AnalyticsServiceJob")
+        .WithGroup(STR_TagGroups.Jobs)
+        //.WithColor(DecimalToRgb(9000))
+        .InsertSearchTags([STR_SearchTags.NotExamined])
+        .SetDescription(
+`
+Batches and sends analytics events.
+`
+        )
+)
+
+builder.AddTagToken(
+    new TagTokenEntry("CollectionServiceJob")
+        .WithGroup(STR_TagGroups.Jobs)
+        .WithColor(DecimalToRgb(14390128))
+        .InsertSearchTags([STR_SearchTags.NotExamined])
+        .SetDescription(
+`
+Collects per-frame CollectionService tag operation metrics, processes
+pending player disconnections for tag rule cleanup, and reports telemetry.
+`
+        )
+)
+
+builder.AddTagToken(
+    new TagTokenEntry("Romark Phase Tracking Job")
+        .WithGroup(STR_TagGroups.Jobs)
+        //.WithColor(DecimalToRgb(9000))
+        .InsertSearchTags([STR_SearchTags.NotExamined])
+        .SetDescription(
+`
+Tracks performance phases for telemetry.
+`
+        )
+)
+
+builder.AddTagToken(
+    new TagTokenEntry("ScreenTimeHeartbeatJob")
+        .WithGroup(STR_TagGroups.Jobs)
+        //.WithColor(DecimalToRgb(9000))
+        .InsertSearchTags([STR_SearchTags.NotExamined])
+        .SetDescription(
+`
+Executes a periodic heartbeat for screen time tracking.
+`
+        )
+)
+
+builder.AddTagToken(
+    new TagTokenEntry("DataModelSnapshotJob")
+        .WithGroup(STR_TagGroups.Jobs)
+        //.WithColor(DecimalToRgb(9000))
+        .InsertSearchTags([STR_SearchTags.NotExamined])
+        .SetDescription(
+`
+Captures DataModel state snapshots.
+`
+        )
+)
+
+builder.AddTagToken(
+    new TagTokenEntry("SoapMicroprofilingHeartbeatJob")
+        .WithGroup(STR_TagGroups.Jobs)
+        //.WithColor(DecimalToRgb(9000))
+        .InsertSearchTags([STR_SearchTags.NotExamined])
+        .SetDescription(
+`
+Profiling heartbeat for server diagnostics.
+`
+        )
+)
+
+builder.AddTagToken(
+    new TagTokenEntry("HttpRbxApiJob")
+        .WithGroup(STR_TagGroups.Jobs)
+        .WithColor(DecimalToRgb(13382297))
+        .InsertSearchTags([STR_SearchTags.NotExamined])
+        .SetDescription(
+`
+Processes HTTP API requests to Roblox services.
+`
+        )
+)
+
+builder.AddTagToken(
+    new TagTokenEntry("LogServiceJob")
+        .WithGroup(STR_TagGroups.Jobs)
+        .WithColor(DecimalToRgb(9315179))
+        .InsertSearchTags([STR_SearchTags.NotExamined])
+        .SetDescription(
+`
+Batches and processes log events for analytics/telemetry on a 1 Hz interval.
+`
+        )
+)
+
+
+
+builder.AddTagToken(
+    new TagTokenEntry("MemoryPrioritizationJob")
+        .WithGroup(STR_TagGroups.Jobs)
+        .WithColor(DecimalToRgb(14381275))
+        .SetDescription(
+`
+A periodic client-side job that monitors how much memory the app is using against
+what's available and tracks the current level of memory pressure. As memory runs low it asks memory-holding
+systems to release memory so the app stays within the device's memory budget. Runs on mobile and Windows clients,
+and matters most on memory-constrained devices such as phones and tablets.
+
+It ticks at a low fixed rate, so it is normally negligible in a capture.
+If it is doing noticeable work — or running its checks frequently — the client is under
+memory pressure (running low on available memory), which on constrained devices is what precedes out-of-memory problems.
+
+**Performance notes:** Tiny under normal conditions.
+Elevated activity here is a *symptom* of high memory usage, not a frame-cost problem in the job itself.
+
+**What game creators can do:**
+- Reduce the client's memory footprint: fewer and smaller textures, meshes, and sounds; reuse assets;
+and keep resident instance counts down.
+- Use instance streaming so distant content isn't all held in memory at once.
+- Watch for memory leaks — memory that only ever grows (e.g. instances, connections, or tables never cleaned up).
+
+Keeping memory usage low keeps pressure low, so the engine doesn't have to shed memory and is
+far less likely to run out of memory on constrained devices.
+`
+        )
+)
+
+builder.AddTagToken(
+    new TagTokenEntry("TimerTickerJob")
+        .WithGroup(STR_TagGroups.Jobs)
+        .WithColor(DecimalToRgb(16744192))
+        .SetDescription(
+`
+Advances engine timer ticks.
+`
+        )
+)
+
+builder.AddTagToken(
+    new TagTokenEntry("PhysicsTrackerJob")
+        .WithGroup(STR_TagGroups.Jobs)
+        //.WithColor(DecimalToRgb(9000))
+        .InsertSearchTags([STR_SearchTags.NotExamined])
+        .SetDescription(
+`
+Collects physics state changes (position/rotation) for BaseParts that moved and batches them by frame intervals.
+`
+        )
+)
+
+
+builder.AddTagToken(
+    new TagTokenEntry("CreatorConfigProviderPollingJob")
+        .WithGroup(STR_TagGroups.Jobs)
+        //.WithColor(DecimalToRgb(9000))
+        .InsertSearchTags([STR_SearchTags.NotExamined])
+        .SetDescription(
+`
+Polls and reports creator configuration settings.
+`
+        )
+)
+builder.AddTagToken(
+    new TagTokenEntry("CreatorConfigProviderReportingJob")
+        .WithGroup(STR_TagGroups.Jobs)
+        //.WithColor(DecimalToRgb(9000))
+        .InsertSearchTags([STR_SearchTags.NotExamined])
+        .AsAliasOf("CreatorConfigProviderPollingJob")
+)
+builder.AddTagToken(
+    new TagTokenEntry("CreatorConfigPlatformProviderPollingJob")
+        .WithGroup(STR_TagGroups.Jobs)
+        .WithColor(DecimalToRgb(11904578))
+        .InsertSearchTags([STR_SearchTags.NotExamined])
+        .AsAliasOf("CreatorConfigProviderPollingJob")
+)
+builder.AddTagToken(
+    new TagTokenEntry("CreatorConfigPlatformProviderReportingJob")
+        .WithGroup(STR_TagGroups.Jobs)
+        .WithColor(DecimalToRgb(16723791))
+        .InsertSearchTags([STR_SearchTags.NotExamined])
+        .AsAliasOf("CreatorConfigProviderPollingJob")
+)
+
+
+builder.AddTagToken(
+    new TagTokenEntry("RCCInstanceTrackingDMJob")
+        .WithGroup(STR_TagGroups.Jobs)
+        .WithColor(DecimalToRgb(13467442))
+        .InsertSearchTags([STR_SearchTags.NotExamined])
+        .SetDescription(
+`
+Server instance tracking.
+`
+        )
+)
+
+builder.AddTagToken(
+    new TagTokenEntry("PluginOTAJob")
+        .WithGroup(STR_TagGroups.Jobs)
+        //.WithColor(DecimalToRgb(9000))
+        .InsertSearchTags([STR_SearchTags.NotExamined])
+        .SetDescription(
+`
+Over-the-air plugin update checking.
+`
+        )
+)
+
+
+
+
+builder.AddTagToken(
+    new TagTokenEntry("EventBroadcastrelayFireEventJob")
+        .WithGroup(STR_TagGroups.Jobs)
+        .WithColor(DecimalToRgb(16744192))
+        .InsertSearchTags([STR_SearchTags.NotExamined])
+        .SetDescription(
+`
+Fires queued events through the cross-DataModel event-relay system.
+`
+        )
+)
+
+builder.AddTagToken(
+    new TagTokenEntry("WorkspaceTaskQueue")
+        .WithGroup(STR_TagGroups.Jobs)
+        .WithColor(DecimalToRgb(9315107))
+        .SetDescription(
+`
+Various task queues that batch operations for their respective subsystems.
+`
+        )
+)
+builder.AddTagToken(
+    new TagTokenEntry("ScriptContextTaskQueue")
+        .WithGroup(STR_TagGroups.Jobs)
+        .WithColor(DecimalToRgb(14390128))
+        .AsAliasOf("WorkspaceTaskQueue")
+)
+builder.AddTagToken(
+    new TagTokenEntry("HumanoidParallelManagerTaskQueue")
+        .WithGroup(STR_TagGroups.Jobs)
+        .WithColor(DecimalToRgb(65407))
+        .AsAliasOf("WorkspaceTaskQueue")
+)
+builder.AddTagToken(
+    new TagTokenEntry("AnimatorParallelManagerTaskQueue")
+        .WithGroup(STR_TagGroups.Jobs)
+        .WithColor(DecimalToRgb(5205839))
+        .AsAliasOf("WorkspaceTaskQueue")
+)
+builder.AddTagToken(
+    new TagTokenEntry("SlimReplicationTaskQueue")
+        .WithGroup(STR_TagGroups.Jobs)
+        .WithColor(DecimalToRgb(13467442))
+        .AsAliasOf("WorkspaceTaskQueue")
+)
+builder.AddTagToken(
+    new TagTokenEntry("SmoothClusterTaskQueue")
+        .WithGroup(STR_TagGroups.Jobs)
+        .WithColor(DecimalToRgb(10040013))
+        .AsAliasOf("WorkspaceTaskQueue")
+)
+builder.AddTagToken(
+    new TagTokenEntry("SceneUpdaterTaskQueue")
+        .WithGroup(STR_TagGroups.Jobs)
+        .WithColor(DecimalToRgb(14381275))
+        .AsAliasOf("WorkspaceTaskQueue")
+)
+builder.AddTagToken(
+    new TagTokenEntry("DataModelCharacterTaskQueue")
+        .WithGroup(STR_TagGroups.Jobs)
+        .WithColor(DecimalToRgb(65407))
+        .AsAliasOf("WorkspaceTaskQueue")
+)
+
+
 
 builder.AddTagToken(
     new TagTokenEntry("MegaReplicatorTaskQueue")

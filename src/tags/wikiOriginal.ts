@@ -8,6 +8,7 @@ const TagGroupEntry = TagDataClasses.TagGroupEntry
 const TagLabel = TagDataClasses.TagLabel
 
 const DecimalToRgb = builderHelper.DecimalToRgb
+const makeLabelName = TagDataBuilder.makeLabelName
 
 const builder = builderHelper.currentBuilder
 
@@ -1397,6 +1398,13 @@ Notifies the rendering system and other listeners that assemblies have new posit
 )
 
 
+
+const label_rootMovingAssemblies = makeLabelName("rootMovingAssemblies")
+builder.AddGenericTagEntries([
+    new TagLabel(label_rootMovingAssemblies)
+        .SetDescription(`{n} Root Moving Assemblies`)
+])
+
 builder.AddTagToken(
     new TagTokenEntry("interpolateNetworkedAssemblies")
         .WithDisplayName("physicsStepped/interpolateNetworkedAssemblies")
@@ -1418,6 +1426,7 @@ Set the network owner of parts to the current player to reduce this;
 although this will usually cause more physics work to be done elsewhere.
 `
         )
+        .AddLabel(label_rootMovingAssemblies)
 )
 
 
@@ -1669,3 +1678,6 @@ such as those managed by UILayout and those tweened with \`\`TweenService\`\`,
 
 
 }
+
+
+export default {}
